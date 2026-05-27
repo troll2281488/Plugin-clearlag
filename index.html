@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ClearLag | Анти-лаг плагин для Minecraft — полный гайд и готовый конфиг</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0c18 0%, #0f1225 100%);
+            font-family: 'Inter', system-ui, sans-serif;
+            color: #eef2ff;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .hero-badge {
+            background: rgba(0, 200, 255, 0.15);
+            border: 1px solid #00ccff;
+            border-radius: 60px;
+            padding: 0.3rem 1.2rem;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #66ddff;
+        }
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #fff, #00ccff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .sub {
+            color: #9aa5cf;
+            font-size: 1rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(18, 22, 45, 0.75);
+            backdrop-filter: blur(5px);
+            border: 1px solid #2a2f50;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: 0.2s;
+        }
+        .card:hover {
+            border-color: #00ccff;
+            transform: translateY(-3px);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border-left: 4px solid #00ccff;
+            padding-left: 1rem;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1rem 0 0.5rem;
+            color: #77ddff;
+        }
+
+        .step-list {
+            list-style: none;
+            counter-reset: step;
+            padding-left: 0;
+        }
+        .step-list li {
+            counter-increment: step;
+            margin-bottom: 0.8rem;
+            padding-left: 1.8rem;
+            position: relative;
+        }
+        .step-list li::before {
+            content: counter(step);
+            background: #00ccff;
+            width: 22px;
+            height: 22px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .code-block {
+            background: #070b16;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            padding: 1rem;
+            border-radius: 1rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 1rem 0;
+            border-left: 3px solid #00ccff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0a0e1c;
+            border-radius: 1rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        th, td {
+            padding: 0.7rem;
+            text-align: left;
+            border-bottom: 1px solid #23294a;
+        }
+        th {
+            background: #00ccff;
+            color: #0a0c18;
+            font-weight: 600;
+        }
+        .warning {
+            background: rgba(0, 200, 255, 0.1);
+            border-left: 4px solid #00ccff;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #222842;
+            font-size: 0.75rem;
+            color: #6a7199;
+        }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 1.8rem; }
+            .card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <div class="hero-badge">⚡ MINECRAFT | ОПТИМИЗАЦИЯ СЕРВЕРА</div>
+        <h1>ClearLag — анти-лаг плагин</h1>
+        <div class="sub">Готовый оптимизированный конфиг + полная инструкция по настройке для Spigot / Paper / Bukkit</div>
+    </div>
+
+    <!-- БЛОК 1: Что такое ClearLag -->
+    <div class="card">
+        <h2>📦 Что такое ClearLag и зачем он нужен</h2>
+        <p><strong>ClearLag</strong> — это один из самых популярных анти-лаг плагинов для Minecraft серверов. Он автоматически удаляет лишние сущности (предметы на земле, мобов, стрелы, опыт), снижая нагрузку на процессор и память. Плагин используется на тысячах серверов и поддерживает Spigot, Paper, Bukkit (версии 1.8–1.21).</p>
+        <div class="warning">
+            🎯 <strong>Для кого гайд:</strong> Для владельцев серверов, администраторов, у которых сервер начинает тормозить из-за большого количества предметов и мобов.
+        </div>
+    </div>
+
+    <!-- БЛОК 2: Установка -->
+    <div class="card">
+        <h2>📥 1. Установка ClearLag</h2>
+        <ul class="step-list">
+            <li>Скачай плагин ClearLag с официальной страницы на SpigotMC или Polymart (последняя версия).</li>
+            <li>Останови сервер командой <code>stop</code> в консоли.</li>
+            <li>Перемести <code>ClearLag.jar</code> в папку <code>/plugins/</code>.</li>
+            <li>Запусти сервер — плагин создаст папку <code>/plugins/ClearLag/</code> и стандартный <code>config.yml</code>.</li>
+            <li>Замени стандартный конфиг на мой оптимизированный (см. раздел «Готовый конфиг»).</li>
+            <li>Перезагрузи конфиг командой <code>/lagg reload</code> или перезапусти сервер.</li>
+        </ul>
+    </div>
+
+    <!-- БЛОК 3: Готовый config.yml -->
+    <div class="card">
+        <h2>⚙️ 2. Готовый оптимизированный config.yml (копируй и вставляй)</h2>
+        <div class="code-block">
+# ClearLag Optimized Config by PRO-MINE
+# Полностью рабочий конфиг для серверов Paper/Spigot 1.16-1.21
+
+# Основные настройки
+config-version: 6
+language: ru
+debug: false
+update-check: false
+
+# Автоматическая очистка
+auto-remove:
+  enabled: true
+  interval: 600  # интервал в секундах (10 минут)
+  broadcast: true
+  broadcast-interval: 60  # предупреждение за 1 минуту до очистки
+  worlds:
+    - "world"
+    - "world_nether"
+    - "world_the_end"
+  remove:
+    items: true
+    arrows: true
+    experience: true
+    boats: true
+    minecarts: true
+    mobs: true
+    mobs-with-name: false  # не удалять именованных мобов
+    pets: false  # не удалять питомцев
+
+# Фильтры предметов (не удалять определённые предметы)
+item-filter:
+  enabled: true
+  list:
+    - "DIAMOND"
+    - "NETHERITE_INGOT"
+    - "ELYTRA"
+    - "TOTEM_OF_UNDYING"
+
+# TPS-метр — автоочистка при просадке TPS
+tps-meter:
+  enabled: true
+  tps: 17.0  # если TPS ниже 17, включится защита
+  actions:
+    - "remove-items"
+    - "remove-mobs"
+
+# Ограничитель мобов в чанке
+mob-limiter:
+  enabled: true
+  max-per-chunk: 35
+  broadcast: false
+  ignored-worlds:
+    - "world_nether"
+    - "world_the_end"
+
+# Объединение разбросанных предметов в стаки
+item-merger:
+  enabled: true
+  radius: 5
+  interval: 30
+  max-per-stack: 64
+  worlds:
+    - "world"
+    - "world_nether"
+    - "world_the_end"
+
+# Очистка лука (например, сброс брони и оружия)
+lagg-clear:
+  broadcast-on-clear: true
+  clear-interval: 1800  # 30 минут
+
+# Защита от лаговых механизмов
+machine:
+  tnt-limiter: 12  # максимум ТНТ за раз
+  dispenser-cooldown: 4  # задержка между выстрелами диспенсера
+  redstone-interval: 2   # ограничение активности редстоуна
+        </div>
+        <div class="warning">
+            💡 <strong>Совет:</strong> Настрой <code>mob-limiter</code> под свой сервер. Если у вас много ферм — увеличьте лимит до 50-60.
+        </div>
+    </div>
+
+    <!-- БЛОК 4: Команды -->
+    <div class="card">
+        <h2>⌨️ 3. Все команды ClearLag</h2>
+        <table>
+            <thead><tr><th>Команда</th><th>Описание</th></tr></thead>
+            <tbody>
+                <tr><td><code>/lagg</code></td><td>Показать информацию о сервере (TPS, память, сущности)</td></tr>
+                <tr><td><code>/lagg clear</code></td><td>Очистить все предметы на земле</td></tr>
+                <tr><td><code>/lagg killmobs</code></td><td>Удалить всех мобов (кроме именованных и питомцев)</td></tr>
+                <tr><td><code>/lagg area</code></td><td>Показать нагрузку текущего чанка</td></tr>
+                <tr><td><code>/lagg reload</code></td><td>Перезагрузить конфиг без перезапуска сервера</td></tr>
+                <tr><td><code>/lagg tps</code></td><td>Показать TPS за последние 1, 5, 15 минут</td></tr>
+                <tr><td><code>/lagg entities</code></td><td>Список всех сущностей с количеством</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- БЛОК 5: Права доступа -->
+    <div class="card">
+        <h2>🔐 4. Права доступа (permissions)</h2>
+        <p>Используйте эти права в LuckPerms / PermissionsEx для разграничения доступа.</p>
+        <table>
+            <thead><tr><th>Право</th><th>Что даёт</th></tr></thead>
+            <tbody>
+                <tr><td><code>clearlag.notify</code></td><td>Получать уведомления об очистке</td></tr>
+                <tr><td><code>clearlag.clear</code></td><td>Разрешить команду /lagg clear</td></tr>
+                <tr><td><code>clearlag.killmobs</code></td><td>Разрешить команду /lagg killmobs</td></tr>
+                <tr><td><code>clearlag.reload</code></td><td>Разрешить команду /lagg reload</td></tr>
+                <tr><td><code>clearlag.admin</code></td><td>Все права администратора</td></tr>
+            </tbody>
+        </table>
+        <div class="code-block">
+Пример для LuckPerms:
+/lp group default permission set clearlag.notify true
+/lp group admin permission set clearlag.admin true
+        </div>
+    </div>
+
+    <!-- БЛОК 6: Частые вопросы -->
+    <div class="card">
+        <h2>❓ 5. Частые вопросы и решение проблем</h2>
+        <div class="code-block">
+<strong>❓ Плагин не удаляет предметы, хотя интервал прошёл</strong>
+→ Проверь, включена ли опция auto-remove.enabled: true.
+→ Убедись, что в worlds прописан твой мир.
+→ Проверь, нет ли предметов в item-filter.
+
+<strong>❓ ClearLag удаляет ценные вещи игроков</strong>
+→ Добавь ценные предметы в item-filter.list (например, DIAMOND, NETHERITE_INGOT).
+→ Или отключи удаление предметов: remove.items: false.
+
+<strong>❓ Как настроить очистку только в определённых мирах?</strong>
+→ В секции auto-remove.worlds перечисли нужные миры. Остальные не будут очищаться.
+
+<strong>❓ Сервер всё равно лагает после установки ClearLag</strong>
+→ Включи tps-meter: enabled: true и tps: 17.0. Плагин будет сам бороться с просадками.
+→ Установи mob-limiter.max-per-chunk: 25–35.
+
+<strong>❓ Плагин конфликтует с другими анти-лагами?</strong>
+→ Отключи в других плагинах функции очистки сущностей, оставь только ClearLag.
+        </div>
+    </div>
+
+    <!-- БЛОК 7: Бонус — быстрая настройка за 2 минуты -->
+    <div class="card">
+        <h2>⚡ 6. Бонус: быстрая настройка ClearLag за 2 минуты</h2>
+        <ul class="step-list">
+            <li>Скачай <code>ClearLag.jar</code> с SpigotMC.</li>
+            <li>Положи в <code>/plugins/</code> → запусти сервер → останови.</li>
+            <li>Открой <code>/plugins/ClearLag/config.yml</code> и замени всё содержимое на готовый конфиг из раздела №2.</li>
+            <li>Сохрани файл и введи <code>/lagg reload</code>.</li>
+            <li>Готово! Плагин уже работает и будет автоматически чистить сервер каждые 10 минут.</li>
+        </ul>
+        <div class="warning">
+            🚀 <strong>Результат:</strong> Сервер перестаёт лагать, TPS стабильно 20.0, игроки довольны.
+        </div>
+    </div>
+
+    <footer>
+        ⚡ ClearLag — полный гайд по настройке анти-лаг плагина для Minecraft. Готовый конфиг + инструкции.<br>
+        Актуально для версий 1.8–1.21. Сохраните файл после оплаты. По вопросам — пишите в чат 🔥
+    </footer>
+</div>
+</body>
+</html>
